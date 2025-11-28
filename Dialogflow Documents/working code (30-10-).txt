@@ -1,0 +1,75 @@
+from flask import Flask, request, jsonify
+from google.cloud import storage
+from google.cloud.storage.blob import Blob
+from io import StringIO
+import pandas as pd
+import io
+import re 
+
+app = Flask(__name__)
+
+# Initialize the Google Cloud Storage client
+storage_client = storage.Client()
+
+# Specify the GCS bucket name and CSV file name
+bucket_name = 'doctors-data'  # Replace with your actual bucket name
+file_name = 'Doctors-Data updated.csv'
+
+# Function to load the doctor data from the CSV file in Google Cloud Storage
+def load_doctor_data():
+    bucket = storage_client.bucket(bucket_name)
+    blob = Blob(file_name, bucket)
+    content = blob.download_as_text()
+    return pd.read_csv(io.StringIO(content))
+
+# Load the data using pandas
+doctor_data = load_doctor_data()
+
+@app.route('/webhook', methods=['POST'])
+def webhook(request):
+    
+    data = request.get_data(as_text=True)
+    user_input = data.strip()
+        # user_input = data
+        # print(user_input)
+   
+    # match = re.search(r'[a-zA-Z]$', user_input)
+    # print("match alpha",match)
+    # if match:
+    #     letter = match.group().upper()
+    # else:
+    #     letter = ''
+    if user_input:
+        letter = user_input[-2].upper()
+    else:
+        letter = ''
+    print("letter to filter the doctor",letter)
+    # Extract the last word from the user request
+    # words = user_input.split()
+    # if user_input:
+    #     letter = user_input[-1].upper()
+    # else:
+    #     letter = ''
+    
+    # Filter doctors whose names start with the specified letter
+    filtered_doctors = doctor_data[doctor_data['Doctor Name'].str.startswith(letter)]
+
+    # Extract the doctor names
+    doctor_names = filtered_doctors['Doctor Name'].tolist()
+
+    if doctor_names:
+        response_text = f"Doctors whose names start with '{letter}': " + ", ".join(doctor_names)
+    else:
+        response_text = f"No doctors found whose names start with " + letter
+
+    response = {
+        "fulfillmentResponse": {
+            "messages": [{"text": {"text": [response_text]}}
+            ]
+        }
+    }
+
+    return jsonify(response)
+
+if __name__ == '__main__':
+    app.run()

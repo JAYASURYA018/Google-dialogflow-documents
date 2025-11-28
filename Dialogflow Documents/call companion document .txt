@@ -1,0 +1,5 @@
+Call companion in dialogflow cx 
+
+1.it will work only in global location 
+2.multi modal in agent settings 
+3.event handlers we can handle no match and no input 

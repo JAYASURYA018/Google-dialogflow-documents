@@ -1,0 +1,76 @@
+Introduction - Good day! Welcome to Zenius Bot. I can help you with adding a new beneficiary account, checking your account balance, and with debit or credit card inquiries. How can I assist you today?
+
+By the way, you can also type and send your details during the course of this call. Please check your inbox for a message from us. You can click the link in the message and interact with me while the call is ongoing.
+
+1.Add Beneficiary 
+
+user - I want to add a new beneficiary
+
+agent - Sure, let's add a beneficiary. Please provide the beneficiary's name.
+
+user - surya
+
+agent - Please enter your four-digit beneficiary account number.
+
+user - 1234
+
+agent - The beneficiary account has been successfully added. Is there something else you'd like to discuss or inquire about today
+
+user - yes
+
+2.Checking account balance 
+
+agent - I can help you with checking your account balance, and with debit or credit card inquiries. How can I assist you today?
+
+user - i want to check my account balance 
+
+agent - Can you please, Enter you 4 digit account number
+
+user - 1234
+
+agent - Your Account balance is $10,000 , Are there any other questions or concerns I can address for you today?
+
+user - yes
+
+3.Applying for Credit card 
+
+agent - I can help you with debit or credit card inquiries. How can I assist you today?
+
+user - i have some queries on credit card
+
+agent - Of course! I'd be happy to help you with the credit card application process. To get started, could you please provide me with some basic information?
+
+user - what information do you need 
+
+agent - To begin, could you please say your full name ?
+
+user - zenius
+
+agent - Got it. Can you please tell me your date of birth?
+
+user - 01-01-2000
+
+agent - Thank you! Your information has been recorded. Our executive will contact you shortly for KYC Verification. Please stay tuned.Do you need assistance with anything else today?
+
+user - yes
+
+4.Address change 
+
+agent - I can help you with address change. How can I assist you today?
+
+user - i want to update my address
+
+agent - Ok, I'm here to help. Please tell me the address you want to update
+
+user - 6,7 tiruvallur street , old alwal , hyderabad
+
+agent - Okay, got it. Can you tell me your pincode?
+
+user - 517592
+
+agent - Your address is updated successfully. Is there anything else I can help you with today?
+
+user - no 
+
+agent - Thanks, Have a good day!
+

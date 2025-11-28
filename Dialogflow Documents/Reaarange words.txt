@@ -1,0 +1,10 @@
+function reverse(Inputsentense) {
+    return Inputsentense.split(' ').reverse().join(' ');
+}
+
+const inputSentence = "He was famous as both a teacher and a scientist";
+const outputSentence = reverse(Input);
+console.log(outputSentence);
+
+
+Example output : "scientist a and teacher a both as famous was He"

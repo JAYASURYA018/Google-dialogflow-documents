@@ -1,0 +1,63 @@
+from flask import Flask, request, jsonify
+from google.cloud import storage
+from google.cloud.storage.blob import Blob
+from io import StringIO
+import pandas as pd
+import io
+
+app = Flask(__name__)
+
+# Initialize the Google Cloud Storage client
+storage_client = storage.Client()
+
+# Specify the GCS bucket name and CSV file name
+bucket_name = 'doctors-data'  # Replace with your actual bucket name
+file_name = 'Doctors-Data updated.csv'
+
+# Function to load the doctor data from the CSV file in Google Cloud Storage
+def load_doctor_data():
+    bucket = storage_client.bucket(bucket_name)
+    blob = Blob(file_name, bucket)
+    content = blob.download_as_text()
+    return pd.read_csv(io.StringIO(content))
+
+# Load the data using pandas
+doctor_data = load_doctor_data()
+
+@app.route('/main', methods=['POST'])
+def main(request):
+    try:
+        data = request.get_json()
+        user_input = data.get('message', 'No input found') 
+       
+    except Exception as e:
+        print(f"Error: {str(e)}")  # Log any exception
+
+  # Extract the last word from the user request
+    words = user_input.split()
+    if words:
+        letter = words[-1].upper()
+    else:
+        letter = ''
+    # Filter doctors whose names start with the specified letter
+    filtered_doctors = doctor_data[doctor_data['Doctor Name'].str.startswith(letter)]
+
+    # Extract the doctor names
+    doctor_names = filtered_doctors['Doctor Name'].tolist()
+
+    if doctor_names:
+        response_text = f"Doctors whose names start with '{letter}': " + ", ".join(doctor_names)
+    else:
+        response_text = f"No doctors found whose names start with '{letter}'."
+
+    response = {
+        "fulfillmentResponse": {
+            "messages": [{"text": {"text": [response_text]}}
+            ]
+        }
+    }
+
+    return jsonify(response)
+
+if __name__ == '__main__':
+    app.run()
